@@ -6,86 +6,149 @@
 <title>Get to Know Me</title>
 <style>
 :root{color-scheme:dark;--bg:#090b12;--panel:#131827;--line:#293247;--text:#f3f5fb;--muted:#aab3c5;--accent:#9b8cff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#202044 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#202044 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
 .card{width:min(100%,680px);background:rgba(19,24,39,.96);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 80px #0008}
 .kicker{color:var(--accent);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
-h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;margin:12px 0}p{color:var(--muted)}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;margin:12px 0}
+p{color:var(--muted)}
 label{display:block;font-weight:650;margin:18px 0 8px}
 input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#0c1120;color:var(--text);padding:14px 15px;font:inherit;outline:none}
 input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9b8cff22}
 textarea{min-height:115px;resize:vertical}
 button{border:0;border-radius:12px;background:var(--accent);color:#100d24;font:700 1rem system-ui;padding:14px 22px;cursor:pointer;margin-top:22px;width:100%}
-button:disabled{opacity:.6;cursor:wait}.hidden{display:none}
+button:disabled{opacity:.6;cursor:wait}
+.hidden{display:none}
 .notice{font-size:.88rem;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--muted);margin-top:18px}
-.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:.9rem}.consent input{width:auto;margin-top:5px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:.9rem}
+.consent input{width:auto;margin-top:5px}
 .status{margin-top:16px;min-height:24px;color:#c9c1ff}
-.question{padding:15px 0;border-bottom:1px solid var(--line)}.question label{margin-top:0}
+.status .guess{margin-top:12px;font-weight:800;font-size:1.15em;letter-spacing:.04em}
+.question{padding:15px 0;border-bottom:1px solid var(--line)}
+.question label{margin-top:0}
 </style>
 </head>
 <body>
+
 <main class="card">
+
 <section id="welcome">
 <div class="kicker">A little conversation</div>
 <h1>Get to know me.</h1>
-<p>Start by sharing your email address. On the next page, you can introduce yourself and answer five questions.</p>
+
 <label for="email">Your Gmail address</label>
 <input id="email" type="email" autocomplete="email" placeholder="you@gmail.com" required>
+
 <button id="go">GO</button>
-<p class="notice">Your email address, name and answers will be submitted to the website owner and stored in a Google Sheet. Please continue only if you agree.</p>
 </section>
+
 <section id="formPage" class="hidden">
 <div class="kicker">Five questions · Take your time</div>
 <h1>Your answers.</h1>
 <p>There are no right or wrong answers. Write as much or as little as you like.</p>
+
 <form id="responseForm">
+
 <label for="name">Your name</label>
 <input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Enter your name">
-<div class="question"><label for="a1">1. What is one thing that makes you genuinely happy, even on your worst day?</label><textarea id="a1" required maxlength="3000"></textarea></div>
-<div class="question"><label for="a2">2. If you could change one decision in your life, what would it be and why?</label><textarea id="a2" required maxlength="3000"></textarea></div>
-<div class="question"><label for="a3">3. Do you believe people come into our lives for a reason, or is everything just a coincidence?</label><textarea id="a3" required maxlength="3000"></textarea></div>
-<div class="question"><label for="a4">4. What's something about you that most people misunderstand?</label><textarea id="a4" required maxlength="3000"></textarea></div>
-<div class="question"><label for="a5">5. If someone wanted to know the real you, what is the one thing they should know?</label><textarea id="a5" required maxlength="3000"></textarea></div>
-<label class="consent"><input id="consent" type="checkbox" required><span>I understand that my email, name and answers will be sent to the website owner and stored in their Google Sheet.</span></label>
+
+<div class="question">
+<label for="a1">1. What is one thing that makes you genuinely happy, even on your worst day?</label>
+<textarea id="a1" required maxlength="3000"></textarea>
+</div>
+
+<div class="question">
+<label for="a2">2. If you could change one decision in your life, what would it be and why?</label>
+<textarea id="a2" required maxlength="3000"></textarea>
+</div>
+
+<div class="question">
+<label for="a3">3. Do you believe people come into our lives for a reason, or is everything just a coincidence?</label>
+<textarea id="a3" required maxlength="3000"></textarea>
+</div>
+
+<div class="question">
+<label for="a4">4. What's something about you that most people misunderstand?</label>
+<textarea id="a4" required maxlength="3000"></textarea>
+</div>
+
+<div class="question">
+<label for="a5">5. If someone wanted to know the real you, what is the one thing they should know?</label>
+<textarea id="a5" required maxlength="3000"></textarea>
+</div>
+
+<p class="privacy-note">
+Your email, name and answers will be sent to the website owner and stored in their Google Sheet.
+</p>
+
+<label class="consent">
+<input id="consent" type="checkbox" required>
+<span>I understand</span>
+</label>
+
 <button id="submitBtn" type="submit">Submit answers</button>
+
 </form>
+
 <div id="status" class="status" role="status" aria-live="polite"></div>
 </section>
+
 </main>
+
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxXKGdSCSaSjxCaAnK5UxzBNVp9bi9eqrPC8c8Zol_8qrkHio6ChWDWb4FsU3VlNtWgnA/exec";
+
 const emailInput = document.getElementById('email');
+
 document.getElementById('go').addEventListener('click', () => {
-  if (!emailInput.checkValidity()) { emailInput.reportValidity(); return; }
+  if (!emailInput.checkValidity()) {
+    emailInput.reportValidity();
+    return;
+  }
+
   document.getElementById('welcome').classList.add('hidden');
   document.getElementById('formPage').classList.remove('hidden');
 });
+
 document.getElementById('responseForm').addEventListener('submit', async (event) => {
   event.preventDefault();
+
   const btn = document.getElementById('submitBtn');
   const status = document.getElementById('status');
+
   if (!document.getElementById('consent').checked) return;
+
   const payload = {
     email: emailInput.value.trim(),
     name: document.getElementById('name').value.trim(),
-    answers: ['a1','a2','a3','a4','a5'].map(id => document.getElementById(id).value.trim())
+    answers: ['a1','a2','a3','a4','a5'].map(id =>
+      document.getElementById(id).value.trim()
+    )
   };
+
   btn.disabled = true;
   status.textContent = 'Submitting…';
+
   try {
-    // Apps Script is cross-origin; no-cors sends the form but does not expose a response.
     await fetch(SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
       headers: {'Content-Type':'text/plain;charset=utf-8'},
       body: JSON.stringify(payload)
     });
-    status.textContent = 'Submission sent. Please allow a moment for it to appear in the owner’s Google Sheet.';
+
+    status.innerHTML =
+      '<div>Thank you 😊</div>' +
+      '<div class="guess">I GUESS I KNOW YOU 🤔</div>';
+
     document.getElementById('responseForm').reset();
+
   } catch (err) {
     status.textContent = 'Could not send your answers. Please check your connection and try again.';
     btn.disabled = false;
   }
 });
 </script>
+
 </body>
 </html>
