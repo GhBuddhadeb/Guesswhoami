@@ -13,7 +13,7 @@
   --line:#293247;
   --text:#f3f5fb;
   --muted:#aab3c5;
-  --accent:#9b8cff
+  --accent:#9b8cff;
 }
 
 *{box-sizing:border-box}
@@ -26,7 +26,7 @@ body{
   font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;
   display:grid;
   place-items:center;
-  padding:24px
+  padding:24px;
 }
 
 .card{
@@ -35,7 +35,7 @@ body{
   border:1px solid var(--line);
   border-radius:22px;
   padding:clamp(22px,5vw,42px);
-  box-shadow:0 24px 80px #0008
+  box-shadow:0 24px 80px #0008;
 }
 
 .kicker{
@@ -43,13 +43,13 @@ body{
   font-size:.78rem;
   letter-spacing:.18em;
   text-transform:uppercase;
-  font-weight:700
+  font-weight:700;
 }
 
 h1{
   font-size:clamp(2rem,7vw,3.2rem);
   line-height:1.08;
-  margin:12px 0
+  margin:12px 0;
 }
 
 p{color:var(--muted)}
@@ -57,7 +57,7 @@ p{color:var(--muted)}
 label{
   display:block;
   font-weight:650;
-  margin:18px 0 8px
+  margin:18px 0 8px;
 }
 
 input,textarea{
@@ -68,17 +68,17 @@ input,textarea{
   color:var(--text);
   padding:14px 15px;
   font:inherit;
-  outline:none
+  outline:none;
 }
 
 input:focus,textarea:focus{
   border-color:var(--accent);
-  box-shadow:0 0 0 3px #9b8cff22
+  box-shadow:0 0 0 3px #9b8cff22;
 }
 
 textarea{
   min-height:115px;
-  resize:vertical
+  resize:vertical;
 }
 
 button{
@@ -90,12 +90,12 @@ button{
   padding:14px 22px;
   cursor:pointer;
   margin-top:22px;
-  width:100%
+  width:100%;
 }
 
 button:disabled{
   opacity:.6;
-  cursor:wait
+  cursor:wait;
 }
 
 .hidden{display:none}
@@ -106,7 +106,7 @@ button:disabled{
   border-radius:12px;
   padding:12px;
   color:var(--muted);
-  margin-top:18px
+  margin-top:18px;
 }
 
 .consent{
@@ -115,28 +115,28 @@ button:disabled{
   align-items:flex-start;
   font-weight:400;
   color:var(--muted);
-  font-size:.9rem
+  font-size:.9rem;
 }
 
 .consent input{
   width:auto;
-  margin-top:5px
+  margin-top:5px;
 }
 
 .question{
   padding:15px 0;
-  border-bottom:1px solid var(--line)
+  border-bottom:1px solid var(--line);
 }
 
 .question label{margin-top:0}
 
 .thankyou{
   text-align:center;
-  padding:30px 0
+  padding:30px 0;
 }
 
 .thankyou h1{
-  font-size:clamp(2rem,8vw,3.4rem)
+  font-size:clamp(2rem,8vw,3.4rem);
 }
 
 .guess{
@@ -144,7 +144,7 @@ button:disabled{
   font-weight:800;
   font-size:1.2rem;
   letter-spacing:.04em;
-  color:var(--accent)
+  color:var(--accent);
 }
 </style>
 </head>
@@ -161,13 +161,14 @@ button:disabled{
 
 <h1>Get to know me.</h1>
 
-<label for="email">Your Gmail address</label>
+<label for="instagram">Your Instagram username</label>
 
 <input
-  id="email"
-  type="email"
-  autocomplete="email"
-  placeholder="you@gmail.com"
+  id="instagram"
+  type="text"
+  autocomplete="off"
+  placeholder="@yourusername"
+  maxlength="30"
   required
 >
 
@@ -176,7 +177,7 @@ button:disabled{
 </section>
 
 
-<!-- QUESTION PAGE -->
+<!-- SECOND PAGE -->
 
 <section id="formPage" class="hidden">
 
@@ -243,9 +244,9 @@ Write as much or as little as you like.
 </div>
 
 
-<!---<p class="privacy-note">
-Your email, name and answers will be sent to the website owner and stored in their Google Sheet.
-</p>*--->
+<p class="privacy-note">
+Your Instagram username, name and answers will be shared with the website owner and stored in Google Sheets.
+</p>
 
 
 <label class="consent">
@@ -265,9 +266,9 @@ Submit answers
 </section>
 
 
-<!-- SEPARATE THANK YOU PAGE -->
+<!-- THIRD PAGE -->
 
-<section id="thankYouPage" class="hidden thankyou" aria-live="polite">
+<section id="thankYouPage" class="hidden thankyou">
 
 <h1>Thank you 😊</h1>
 
@@ -284,22 +285,29 @@ I GUESS I KNOW YOU 🤔
 
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxXKGdSCSaSjxCaAnK5UxzBNVp9bi9eqrPC8c8Zol_8qrkHio6ChWDWb4FsU3VlNtWgnA/exec";
 
-const emailInput = document.getElementById('email');
+const instagramInput = document.getElementById('instagram');
 
 
 // GO BUTTON
 
 document.getElementById('go').addEventListener('click', () => {
 
-  if (!emailInput.checkValidity()) {
-    emailInput.reportValidity();
+  if (!instagramInput.value.trim()) {
+    instagramInput.setCustomValidity('Please enter your Instagram username.');
+    instagramInput.reportValidity();
     return;
   }
+
+  instagramInput.setCustomValidity('');
 
   document.getElementById('welcome').classList.add('hidden');
 
   document.getElementById('formPage').classList.remove('hidden');
 
+});
+
+instagramInput.addEventListener('input', () => {
+  instagramInput.setCustomValidity('');
 });
 
 
@@ -317,7 +325,7 @@ document.getElementById('responseForm').addEventListener('submit', async (event)
 
   const payload = {
 
-    email: emailInput.value.trim(),
+    instagram: instagramInput.value.trim(),
 
     name: document.getElementById('name').value.trim(),
 
@@ -349,19 +357,14 @@ document.getElementById('responseForm').addEventListener('submit', async (event)
     });
 
 
-    // HIDE QUESTION PAGE
-
     document.getElementById('formPage').classList.add('hidden');
-
-
-    // SHOW SEPARATE THANK YOU PAGE
 
     document.getElementById('thankYouPage').classList.remove('hidden');
 
 
   } catch (err) {
 
-    status.textContent = 'Could not send your answers. Please check your connection and try again.';
+    status.textContent = 'Could not send your answers. Please try again.';
 
     btn.disabled = false;
 
